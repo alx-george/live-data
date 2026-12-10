@@ -1,13 +1,9 @@
 name: Fetch BC Ferries AIS Positions
 
 on:
-  schedule:
-    # Every 15 minutes. GitHub cron uses UTC.
-    # Note: GitHub may delay scheduled runs by up to ~10 min under load.
-    - cron: '*/15 * * * *'
-
-  # Manual trigger — use this to test, and to keep the workflow
-  # alive (GitHub disables cron on repos with no activity after ~60 days)
+  # Schedule removed 2026-12-10: the live tracker now uses the Render proxy
+  # (bcferries-ais-proxy), and this job's aisstream connections added to the
+  # AIS key's usage (429 rate limits). Manual runs still work.
   workflow_dispatch:
 
 jobs:
